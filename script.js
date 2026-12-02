@@ -23,6 +23,7 @@ const paragraphs = [
     "Rain tapped softly on the window as she opened her laptop and began to write the first line of her story.",
     "Good code is like a good joke: if you have to explain it, it probably is not as good as you thought.",
     "The library was quiet except for the gentle turning of pages and the faint hum of the old ceiling fans."
+    "We got a Number One victory royale, yeah Fortnite we 'bouta get down (get down) ten kills on the board right now."
 ];
 
 let originText = "";
@@ -64,7 +65,7 @@ function startTimer() {
     startTime = Date.now();
     timerId = setInterval(tick, 10);
 }
-
+// Stop the timer:
 function stopTimer() {
     clearInterval(timerId);
     timerId = null;
@@ -85,23 +86,32 @@ function handleInput() {
     if (finished) return;
 
     const typed = testArea.value;
-
+    
+// 2. Timer Precision: What I've done here is an effective way of preventing any issues regarding how players start. I made it to where
+// the timer is triggered to start when the user STARTS typing. The button instead clears the text, timer, and the paragraph as a Start Over instead.
+// This is one way to esure the timer remains accurate. The timer also can't drift or speed up, because tick() doesn't add 10ms per call.
+// It recomputes Date.now() - startTime each time, so even a duplicate interval would only redraw the same value.
+    
     if (!timerId && typed.length > 0) {
         startTimer();
     }
 
     // Count a mistake each time a newly typed character is wrong
     // (deleting characters never adds errors).
-    if (typed.length > previousLength) {
+   if (typed.length > previousLength) {
         const index = typed.length - 1;
-        if (typed[index] !== originText[index]) {
+        const isTrailingSpace = index >= originText.length && typed[index].trim() === "";
+        if (!isTrailingSpace && typed[index] !== originText[index]) {
             errorCount++;
             errorsDisplay.textContent = errorCount;
         }
     }
     previousLength = typed.length;
-
-    if (typed === originText) {
+// 10. Sanitization: The best way to handle situations like this in my experience is to just make it impossible that it can occur.
+// My code will IMMEDIATELY complete the test once the user matches the text exactly. This completion prevents the use from interacting with their complete 
+// paragraph. The only way to get around it is by ignoring your mistake entirely and then adding a bunch of spaces at the end. To account for this, I 
+// added a trim to the end that only deals with extra spaces. 
+ if (typed.trimEnd() === originText) { 
         completeTest();
     } else if (typed.length === 0) {
         testWrapper.style.borderColor = COLORS.idle;
