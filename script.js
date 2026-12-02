@@ -22,7 +22,7 @@ const paragraphs = [
     "A journey of a thousand miles begins with a single step, and every great skill starts with practice.",
     "Rain tapped softly on the window as she opened her laptop and began to write the first line of her story.",
     "Good code is like a good joke: if you have to explain it, it probably is not as good as you thought.",
-    "The library was quiet except for the gentle turning of pages and the faint hum of the old ceiling fans."
+    "The library was quiet except for the gentle turning of pages and the faint hum of the old ceiling fans.",
     "We got a Number One victory royale, yeah Fortnite we 'bouta get down (get down) ten kills on the board right now."
 ];
 
