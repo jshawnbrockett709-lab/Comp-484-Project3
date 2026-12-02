@@ -107,10 +107,12 @@ function handleInput() {
         }
     }
     previousLength = typed.length;
+    
 // 10. Sanitization: The best way to handle situations like this in my experience is to just make it impossible that it can occur.
 // My code will IMMEDIATELY complete the test once the user matches the text exactly. This completion prevents the use from interacting with their complete 
 // paragraph. The only way to get around it is by ignoring your mistake entirely and then adding a bunch of spaces at the end. To account for this, I 
 // added a trim to the end that only deals with extra spaces. 
+    
  if (typed.trimEnd() === originText) { 
         completeTest();
     } else if (typed.length === 0) {
